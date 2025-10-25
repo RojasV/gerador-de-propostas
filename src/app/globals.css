@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Animations for Radix UI Dialog */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zoomOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.animate-in {
+  animation: fadeIn 200ms ease-out, zoomIn 200ms ease-out;
+}
+
+.animate-out {
+  animation: fadeOut 200ms ease-in, zoomOut 200ms ease-in;
+}
+
+.fade-in-0 {
+  animation: fadeIn 200ms ease-out;
+}
+
+.fade-out-0 {
+  animation: fadeOut 200ms ease-in;
+}
+
+.zoom-in-95 {
+  animation: zoomIn 200ms ease-out;
+}
+
+.zoom-out-95 {
+  animation: zoomOut 200ms ease-in;
+}
